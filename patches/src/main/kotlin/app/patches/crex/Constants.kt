@@ -11,6 +11,8 @@ internal object Constants {
         "Lin/cricketexchange/app/cricketexchange/activities/HomeActivity;"
     const val SPLASH_ACTIVITY =
         "Lin/cricketexchange/app/cricketexchange/activities/SplashActivity;"
+    const val FANCODE_LIVE_STREAM_ACTIVITY =
+        "Lin/cricketexchange/app/cricketexchange/fancode/CrexLiveStreamActivity;"
 
     val COMPATIBILITY = Compatibility(
         name = "CREX - Just Cricket",

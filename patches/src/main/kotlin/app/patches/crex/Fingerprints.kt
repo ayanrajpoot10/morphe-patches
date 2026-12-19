@@ -59,3 +59,85 @@ internal object SplashBackground : Fingerprint(
         methodCall(definingClass = "Landroid/view/Window;", name = "setBackgroundDrawable"),
     ),
 )
+
+internal object FanCodeTrialEnd : Fingerprint(
+    name = "onFinish",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("00:00 Free"),
+        string("00:00"),
+        methodCall(definingClass = "Landroid/view/View;", name = "setVisibility"),
+    ),
+)
+
+internal object FanCodeTrialStart : Fingerprint(
+    definingClass = Constants.FANCODE_LIVE_STREAM_ACTIVITY,
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        string("onFreeTrialStart: "),
+    ),
+)
+
+internal object FanCodeTrialGuard : Fingerprint(
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        string("too_many_session"),
+    ),
+)
+
+internal object FanCodeTrialUid : Fingerprint(
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        string("tp-uid"),
+        methodCall(
+            definingClass = "Lcom/apollographql/apollo/api/http/HttpHeader;",
+            name = "<init>",
+        ),
+    ),
+)
+
+internal object FanCodeTrialView : Fingerprint(
+    definingClass = "Lcom/fancode/livestream/controls/FCFreeTrialView;",
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Landroid/util/AttributeSet;",
+        "I",
+        "Landroid/util/AttributeSet;",
+    ),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/view/LayoutInflater;", name = "inflate"),
+    ),
+)
+
+internal object FanCodeTrialOverlay : Fingerprint(
+    definingClass = "Lcom/fancode/livestream/container/FCLiveStreamView;",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/app/Activity;"),
+    filters = listOf(
+        fieldAccess(
+            type = "Lcom/fancode/livestream/controls/FCFreeTrialOverView;",
+            opcode = Opcode.IGET_OBJECT,
+        ),
+    ),
+)
+
+internal object FanCodeError : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "Lcom/fancode/livestream/PlayerError;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+    ),
+    filters = listOf(
+        string("Error loading video! Hit Retry."),
+        string("Error loading media"),
+    ),
+)
